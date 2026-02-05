@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAREEDO | Luxury Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #000000; /* Pure Black Background */
+            --card-bg: #111111;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--dark); color: white; overflow-x: hidden; }
+
+        /* --- Animations --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes glow { 0% { box-shadow: 0 0 5px var(--gold); } 50% { box-shadow: 0 0 20px var(--gold); } 100% { box-shadow: 0 0 5px var(--gold); } }
+
+        /* --- Header --- */
+        header {
+            background: rgba(0,0,0,0.95);
+            padding: 1rem 5%;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Logo Frame - Fits any size */
+        .logo-frame {
+            width: 80px; height: 80px;
+            border: 2px solid var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background: #000;
+            animation: glow 3s infinite;
+        }
+        .logo-frame img { width: 100%; height: 100%; object-fit: contain; }
+
+        .search-bar { position: relative; flex-grow: 0.4; }
+        .search-bar input {
+            width: 100%; padding: 12px 25px;
+            border-radius: 5px; border: 1px solid #333; outline: none;
+            background: var(--glass); color: white; transition: var(--transition);
+        }
+        .search-bar input:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+
+        .cart-trigger { color: var(--gold); cursor: pointer; position: relative; font-size: 1.5rem; transition: 0.3s; }
+        .cart-trigger:hover { transform: scale(1.1); }
+        #cart-count {
+            position: absolute; top: -10px; right: -15px;
+            background: var(--gold); color: black;
+            font-size: 11px; font-weight: bold;
+            padding: 3px 7px; border-radius: 50%;
+        }
+
+        /* --- Navigation --- */
+        .cat-nav {
+            background: #000; padding: 20px 0;
+            display: flex; justify-content: center; gap: 30px;
+            border-bottom: 1px solid #222; flex-wrap: wrap;
+        }
+        .cat-item {
+            color: #888; cursor: pointer; font-weight: 400;
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;
+        }
+        .cat-item:hover { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+
+        .sub-nav {
+            display: none; background: #0a0a0a; justify-content: center;
+            gap: 40px; padding: 15px; border-bottom: 1px solid #1a1a1a;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 74vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+            url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .hero h1 { font-family: 'Playfair Display'; font-size: 5rem; color: var(--gold); letter-spacing: 5px; }
+
+        /* --- Product Grid --- */
+        .section-title { text-align: center; margin: 4rem 0; font-family: 'Playfair Display'; font-size: 3rem; color: var(--gold); }
+        .grid-container {
+            max-width: 1300px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px; padding: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg); border-radius: 0; padding: 20px;
+            transition: var(--transition); border: 1px solid #1a1a1a;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        .product-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        
+        /* Product Image Frame - Auto Adjust Any Size */
+        .img-box { 
+            width: 100%; height: 280px; 
+            background: #050505; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; border: 1px solid #b0b934;
+        }
+        .img-box img { 
+            max-width: 100%; max-height: 100%; 
+            width: auto; height: auto; 
+            object-fit: contain; transition: 0.5s;
+        }
+        .product-card:hover img { transform: scale(1.09); }
+
+        .product-card h3 { font-size: 1.1rem; margin-bottom: 10px; font-weight: 400; color: #eee; }
+        .price { color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-bottom: 15px; }
+
+        .add-btn {
+            width: 100%; padding: 15px; background: transparent;
+            color: var(--gold); border: 1px solid var(--gold);
+            cursor: pointer; text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.4s;
+        }
+        .add-btn:hover { background: var(--gold); color: black; }
+
+        /* --- Cart Sidebar --- */
+        #cart-sidebar {
+            position: fixed; right: -450px; top: 0;
+            width: 400px; height: 100%; background: #0a0a0a;
+            z-index: 2000; box-shadow: -10px 0 50px rgb(199, 189, 55);
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 2.5rem; display: flex; flex-direction: column;
+            border-left: 1px solid var(--gold);
+        }
+        #cart-sidebar.active { right: 0; }
+        
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .cart-header h3 { font-family: 'Playfair Display'; font-size: 1.8rem; color: var(--gold); }
+        .close-cart { font-size: 1.5rem; cursor: pointer; color: white; transition: 0.3s; }
+        .close-cart:hover { color: var(--gold); transform: rotate(90deg); }
+
+        .cart-items { flex-grow: 1; overflow-y: auto; padding-right: 10px; }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 0; border-bottom: 1px solid #1a1a1a;
+            animation: fadeIn 0.3s ease;
+        }
+        .remove-item-btn { 
+            color: #ffffff; cursor: pointer; font-size: 1.2rem; 
+            background: none; border: none; transition: 0.3s;
+        }
+        .remove-item-btn:hover { transform: scale(1.2); }
+
+        .cart-footer { padding-top: 2rem; border-top: 1px solid #222; }
+        .total-box { display: flex; justify-content: space-between; font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--gold); }
+
+        .whatsapp-btn {
+            background: #bdba29; color: rgb(0, 0, 0); text-align: center;
+            padding: 18px; border-radius: 0; text-decoration: none;
+            font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover { filter: brightness(1.1); transform: translateY(-3px); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            #cart-sidebar { width: 100%; right: -100%; }
+            .search-bar { display: none; }
+        }
+           
+        @keyframes revealLetters {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.product-title {
+    overflow: hidden;
+    display: block;
+}
+
+.product-title span {
+    display: inline-block;
+    animation: revealLetters 0.50s backwards;
+}
+        
+        #cartSidebar {
+    background: rgba(255, 250, 250, 0.7) !important;
+    backdrop-filter: blur(25px) saturate(150%);
+    border-left: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+        
+        .magnetic-btn {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+        .neon-box {
+    position: relative;
+    background: #111;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.neon-box::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent, transparent, transparent, #FFD700);
+    animation: rotate-border 4s linear infinite;
+    display: none; /* Default pe hide */
+}
+
+.neon-box:hover::before {
+    display: block;
+}
+
+@keyframes rotate-border {
+    100% { transform: rotate(360deg); }
+}
+
+/* Card ke andar ka content */
+.neon-box-inner {
+    position: relative;
+    inset: 3px; /* Border ki motai */
+    background: #111;
+    z-index: 1;
+    border-radius: 8px;
+    .glass-effect {
+    background: rgba(255, 255, 255, 0.05); /* Halka white background */
+    backdrop-filter: blur(15px); /* Peeche ki cheezein blur hongi */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+.img-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.img-container img {
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s;
+}
+
+.img-container:hover img {
+    transform: scale(1.1); /* Halka zoom */
+    filter: brightness(0.5) grayscale(0.2); /* Dark aur cinematic look */
+}
+
+/* View Button jo hover pe dikhega */
+.view-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    color: #FFD700;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.img-container:hover .view-btn {
+    opacity: 1;
+}
+.pulse-btn {
+    animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+    0% {
+        box-shadow: 0 0 0 0px rgba(255, 215, 0, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 215, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0px rgba(255, 215, 0, 0);
+    }
+}
+.premium-text {
+    background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771b);
+    --background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shine 3s linear infinite;
+    font-weight: bold;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+.cursor-glow {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: 0.1s ease-out;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+        /* 1. Neon Glow Text Effect for Logo/Headings */
+h1, .logo-box {
+    text-shadow: 0 0 10px rgba(255, 214, 0, 0.5), 0 0 20px rgba(255, 214, 0, 0.3);
+}
+
+/* 2. Skeleton Loading Animation for Cards */
+@keyframes shimmer {
+    0% { background-position: -468px 0; }
+    100% { background-position: 468px 0; }
+}
+
+.product-card {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* 3. Image Overlay Effect */
+.img-holder {
+    position: relative;
+}
+.img-holder::before {
+    
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 12px;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 2;
+}
+.product-card:hover .img-holder::before {
+    opacity: 1;
+}
+.product-card:hover .img-holder img {
+    filter: brightness(0.4) grayscale(0.5);
+}
+
+/* 4. Cart Icon Notification Pulse */
+@keyframes pulse-yellow {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+.cart-count {
+    animation: pulse-yellow 2s infinite;
+}
+
+/* 5. Floating WhatsApp Button (Unique Glow) */
+.order-now-btn {
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    transition: 0.3s;
+}
+.order-now-btn:hover {
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+    filter: brightness(1.1);
+}
+    /* Aapki Yellow-Black theme mein meri taraf se upgrade */
+    :root { 
+        --primary: #000000;    
+        --accent: #000000;     
+        --text-light: #ffffff; 
+        --whatsapp: #000000; 
+        --bg: #000000;         /* Deep Black */
+        --card-bg: #ffecec;    
+    }
+
+    /* 1. Smooth Scrolling */
+    html { scroll-behavior: smooth; }
+
+    /* 2. Product Card Hover Effect */
+    .product-card { 
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #acc92a;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .product-card:hover { 
+        transform: translateY(-10px); 
+        border-color: var(--accent);
+        box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+    }
+
+    /* 3. Image Zoom on Hover */
+    .img-holder img { 
+        transition: transform 0.5s ease; 
+    }
+    .product-card:hover .img-holder img { 
+        transform: scale(1.1); 
+    }
+
+    /* 4. Glassmorphism for Category Bar */
+    .cat-bar { 
+        background: rgba(0, 0, 0, 0.9); 
+        backdrop-filter: blur(5px);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-bottom: 2px solid #000;
+    }
+
+    /* 5. Animated Button */
+    .add-cart-btn {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+    .add-cart-btn::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.4), transparent);
+        transition: 0.5s;
+        z-index: -1;
+    }
+    .add-cart-btn:hover::after {
+        left: 100%;
+    }
+
+  
+
+    </style> 
+</head>
+<body>
+
+    <header>
+        
+        <div class="nav-container">
+            <div class="logo-frame">
+                <img src="data:image/jpeg;base64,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" alt="Logo">
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search our collection..." onkeyup="searchProducts()">
+            </div>
+
+            <div class="cart-trigger" onclick="toggleCart()">
+                <i class="fa fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="cat-nav">
+        <div class="cat-item" onclick="showClothesMenu()">Clothes</div>
+        <div class="cat-item" onclick="filterCategory('Perfumes')">Perfumes</div>
+        <div class="cat-item" onclick="filterCategory('Watches')">Watches</div>
+        <div class="cat-item" onclick="filterCategory('Accessories')">Accessories</div>
+        <div class="cat-item" onclick="filterCategory('Footwear')">Footwear</div>
+    </nav>
+
+    <div class="sub-nav" id="clothesSub">
+        <div class="cat-item" style="color:var(--gold)" onclick="filterCategory('Ladies')">Ladies</div>
+        <div class="cat-item" style="color:var(--gold)" onclick="filterCategory('Gents')">Gents</div>
+    </div>
+
+    <section class="hero">
+        <h1>KHAREEDO</h1>
+        <p style="letter-spacing: 10px; color: #888;">LUXURY EST. 2026</p>
+    </section>
+
+    <section>
+        <h2 class="section-title" id="displayTitle">THE COLLECTION</h2>
+        <div class="grid-container" id="productGrid"></div>
+    </section>
+
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h3>SHOPPING BAG</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        
+        <div class="cart-items" id="cartItemsList">
+            </div>
+
+        <div class="cart-footer">
+            <div class="total-box">
+                <span>TOTAL:</span>
+                <span>Rs. <span id="cartTotal">0</span></span>
+            </div>
+            <a href="#" class="whatsapp-btn" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> ORDER VIA WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const phoneNumber = "123456789";
+        let cart = [];
+
+        const products = [
+             { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },
+            { id: 1, category: "Ladies", name: "Ladies Kurti", price: 2500, img: "" },     
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 2, category: "Gents", name: "Nike Sports Shoes", price: 5500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },  
+            { id: 3, category: "SFootwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" },
+              { id: 3, category: "Footwear", name: "Fancy Dress", price: 4500, img: "" }, 
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },  
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Watches", name: "Fancy Dress", price: 4500, img: "" }, 
+           { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },  
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Accessories", name: "Fancy Dress", price: 4500, img: "" },     
+             { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },  
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "watches", name: "Fancy Dress", price: 4500, img: "" },    
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },  
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+             { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },
+            { id: 3, category: "Perfumes", name: "Fancy Dress", price: 4500, img: "" },   
+            
+               
+            
+        ];
+
+        function renderProducts(data) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = data.map(p => `
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="${p.img || 'https://via.placeholder.com/400x600?text=' + p.name}" alt="${p.name}">
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p class="price">Rs. ${p.price}</p>
+                    <button class="add-btn" onclick="addToCart(${p.id})">Add to Bag</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            cart.push(prod);
+            updateCartUI();
+        }
+
+       function removeFromCart(index) {
+    // Cart se item delete karna
+    cart.splice(index, 1);
+    
+    // UI ko refresh karna taake item nazar na aaye aur total sahi ho jaye
+    updateCartUI();
+}
+        
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const list = document.getElementById('cartItemsList');
+            let total = 0;
+            
+            list.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                   
+ <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>Rs. ${item.price} <i class="fa fa-trash" onclick="removeFromCart(${index})" style="color:red; cursor:pointer; margin-left:10px"></i></span>
+                        <span class="fa fa-trash" onclick="removeFromCart(${index})"toggleCart()">&times;</span>
+                    </div>
+                     
+                `;
+            }).join('');
+            
+            document.getElementById('cartTotal').innerText = total;
+        }
+
+        function filterCategory(cat) {
+            const filtered = products.filter(p => p.category === cat);
+            document.getElementById('displayTitle').innerText = cat.toUpperCase();
+            renderProducts(filtered);
+            if(cat !== 'Ladies' && cat !== 'Gents') {
+                document.getElementById('clothesSub').style.display = 'none';
+            }
+        }
+
+        function showClothesMenu() {
+            const sub = document.getElementById('clothesSub');
+            sub.style.display = (sub.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function searchProducts() {
+            const val = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(val));
+            renderProducts(filtered);
+        }
+
+        function checkoutWhatsApp() {
+            if(cart.length === 0) return alert("Bag is empty!");
+            let msg = "HEY ORDER FROM KHAREEDO*%0A%0A";
+            cart.forEach((item, i) => msg += `${i+1}. ${item.name} - Rs.${item.price}%0A`);
+            msg += `%0A*TOTAL: Rs.${document.getElementById('cartTotal').innerText}*`;
+            window.open(`https://wa.me/${phoneNumber}?text=${msg}`);
+        }
+
+        renderProducts(products);
+    </script>
+</body>
+</html>
